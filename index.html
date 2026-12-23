@@ -275,7 +275,7 @@
       "ct.lead": "Send me the dates, the place, the topic and the number of people, and I'll reply within 24 hours with my availability and a quote.",
       "ft.where": "Japanese – French – English interpreting. Pau, France.",
       "ft.ai": "Automation and custom tools for small businesses",
-      "ft.legal": "Legal notice and privacy (French)"
+      "ft.legal": "Legal notice and privacy"
     }
   };
   var meta = {
@@ -298,6 +298,8 @@
     ariaNodes.forEach(function (n, i) { var k = n.getAttribute("data-t-aria"); n.setAttribute("aria-label", (lang !== "fr" && d[k]) ? d[k] : frAria[i]); });
     document.documentElement.lang = lang;
     document.title = meta[lang] || meta.fr;
+    // izutech.fr opens in the language being read
+    document.querySelectorAll('a[href^="https://izutech.fr/"]').forEach(function (a) { a.search = "?lang=" + lang; });
     document.querySelectorAll(".langs .lang").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
   }
 
